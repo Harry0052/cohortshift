@@ -5,9 +5,26 @@ import { type DemoData, type Selection, buildView, initialSelection, measureOf }
 type Action = Partial<Selection>;
 const reducer = (state: Selection, action: Action): Selection => ({ ...state, ...action });
 
+// Browsers can block storage (strict privacy settings, sandboxed frames). The page must still render.
+function readStoredTheme(): string | null {
+  try {
+    return localStorage.getItem('theme');
+  } catch {
+    return null;
+  }
+}
+
+function storeTheme(theme: string): void {
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Not saved; the choice still applies to this visit.
+  }
+}
+
 function useTheme(): [boolean, () => void] {
   const [dark, setDark] = useState<boolean>(() => {
-    const stored = localStorage.getItem('theme');
+    const stored = readStoredTheme();
     if (stored) return stored === 'dark';
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
@@ -15,7 +32,7 @@ function useTheme(): [boolean, () => void] {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   }, [dark]);
   return [dark, () => {
-    localStorage.setItem('theme', dark ? 'light' : 'dark');
+    storeTheme(dark ? 'light' : 'dark');
     setDark(!dark);
   }];
 }
