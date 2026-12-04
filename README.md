@@ -1,45 +1,102 @@
+[![Live demo](https://img.shields.io/badge/live%20demo-open-1f5fd1)](https://harry0052.github.io/cohortshift/)
+[![CI](https://github.com/Harry0052/cohortshift/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/cohortshift/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Harry0052/cohortshift)](https://github.com/Harry0052/cohortshift/releases)
+[![Coverage](https://img.shields.io/endpoint?url=https://harry0052.github.io/cohortshift/badges/coverage.json)](https://harry0052.github.io/cohortshift/)
+
+**Live demo: https://harry0052.github.io/cohortshift/**
+
 # CohortShift
 
-CohortShift compares aggregate age and severity counts for a study population and a target population. It reports each marginal count beside its denominator, the study share minus the target share in percentage points, and whether an intersection is an exact count, a Fréchet range, or unavailable.
+Show which subgroup gaps between a study and its target population are observed, which are only bounded by the margins, and which aggregate data cannot resolve.
 
-The tables shipped here are fictional aggregate counts. They are not clinical records. CohortShift does not estimate a treatment effect and does not claim that a result generalizes.
+![CohortShift demo](docs/assets/demo.png)
+
+CohortShift compares aggregate age and severity counts for a study population and a target population. It reports each marginal count beside its denominator, the study share minus the target share in percentage points (with a confidence interval, Cohen's h and an exact test), and whether each age-by-severity intersection is an exact count, a Fréchet range, or unavailable. It also reports coverage: the share of requested subgroups whose counts are identified.
+
+The live demo runs the real R engine, at build time, on real aggregate tables from NHANES 2009 to 2012 (CDC/NCHS). It is **research software, not medical advice**: gaps describe cohort composition, not treatment effects, and no result is claimed to generalize.
+
+## Features
+
+- Schema validation and bin harmonisation: rejects row-level data, overlapping age bands, unequal severity definitions or measurement windows, and joint tables that do not reproduce a declared margin.
+- Marginal gaps with a Wilson interval, Cohen's h and an exact binomial test (assumptions stated in `R/stats.R`).
+- Intersection evidence: *identified* (exact joint), *bounded* (Fréchet bounds from the margins), with observed zero, suppressed, absent and unevaluable cells kept distinct.
+- Target scenarios: substitute another target mix and keep study counts and study provenance untouched.
+- Coverage measure and exports: `result.json`, `summary.txt`, `report.html`, and in the demo a CSV of assumptions and evidence.
+- Accessible React demo (keyboard operable, axe clean, Lighthouse accessibility 100 on the build tested locally).
+
+## Quickstart
+
+```bash
+git clone https://github.com/Harry0052/cohortshift.git && cd cohortshift
+make demo          # runs the R engine on the NHANES tables, builds the site, serves it
+```
+
+Needs R 4.3 or newer with `jsonlite` (`sudo apt-get install r-base r-cran-jsonlite`) and Node 22. Set `DEMO_PORT` to change the port (default 4173). The command line tool needs only base R:
+
+```bash
+Rscript tests/test-all.R
+Rscript bin/cohortshift.R compare \
+  inst/extdata/nhanes/hypertension2_white_study_marginal.csv \
+  inst/extdata/nhanes/hypertension2_all_target_marginal.csv --out out/nhanes
+```
+
+That writes `out/nhanes/report.html`, `result.json` and `summary.txt`.
+
+## Usage examples
+
+```bash
+# With joint tables published: every intersection becomes an exact count
+Rscript bin/cohortshift.R compare \
+  inst/extdata/nhanes/hypertension2_white_study_marginal.csv \
+  inst/extdata/nhanes/hypertension2_all_target_marginal.csv \
+  --joints-study inst/extdata/nhanes/hypertension2_white_study_joint.csv \
+  --joints-target inst/extdata/nhanes/hypertension2_all_target_joint.csv --out out/nhanes-exact
+
+# Substitute another target mix (study counts and source stay as they were)
+Rscript bin/cohortshift.R compare study_marginals.csv target_marginals.csv --scenario alternate_target.csv
+```
+
+```r
+source("R/stats.R")  # after sourcing the other files in R/, as bin/cohortshift.R does
+result <- compare_files("study_marginal.csv", "target_marginal.csv")
+marginal_inference(result)
+```
+
+Expected for stage 2 hypertension, White adults against all adults (no joints): age 65+ gap +11.9 pp, stage 2 hypertension gap +2.0 pp, coverage 4 of 8. With joints, coverage is 8 of 8.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  raw[(NHANESraw.rda<br/>pinned SHA-256)] --> fetch[scripts/fetch_data.R]
+  fetch --> agg[inst/extdata/nhanes<br/>aggregate CSV + manifest]
+  agg --> engine[R engine: validate, compare, bounds, stats, export]
+  engine --> cli[bin/cohortshift.R CLI]
+  engine --> build[scripts/build_demo_data.R]
+  build --> json[cohortshift.json]
+  json --> ui[React + TypeScript demo]
+```
+
+Details: `docs/ARCHITECTURE.md`. Foundation choices: `docs/foundation.md`. Data: `docs/data-sources.md`. Validation: `docs/validation.md`.
+
+## Tests
+
+| Command | What it runs |
+| --- | --- |
+| `Rscript tests/test-all.R` | 104 engine checks: hand-computed bounds, exact joint gap, mismatched joints, overlapping bands, status separation, scenario provenance, inference, NHANES tables |
+| `Rscript scripts/coverage.R` | line coverage with covr (writes `coverage/coverage.txt`) |
+| `Rscript scripts/validate_real.R` | bounds against the true joint counts in all 24 NHANES tables (96 of 96 inside) |
+| `Rscript scripts/fetch_data.R --check` | checksums of the committed aggregate tables |
+| `cd demo && npm test` | React component test (vitest) |
+| `make e2e` | Playwright: asserts engine numbers in the built page, axe accessibility, keyboard use, phone width, no third-party requests |
+| `make lint` | lintr and TypeScript |
 
 ## Supported platform
 
-Tested on Linux x86_64 with R 4.3.3 and the base and recommended packages that ship with R. No extra R packages are required, and the analysis does not use the network. GitHub Actions runs the same checks on `ubuntu-latest` with R 4.3.3.
+Linux x86_64 with R 4.3.3. The analysis engine needs only base R and the network is never used at run time. CI runs `ubuntu-latest` with R 4.3.3.
 
-On Debian or Ubuntu:
-
-```bash
-sudo apt-get install r-base
-```
-
-There is no separate real-data, model, or hardware demo.
-
-## Clean install and the demo
-
-From a fresh checkout:
-
-```bash
-git clone https://github.com/Harry0052/cohortshift.git
-cd cohortshift
-Rscript tests/test-all.R
-Rscript bin/cohortshift.R compare \
-  inst/fixtures/proof/study_marginals.csv \
-  inst/fixtures/proof/target_marginals.csv
-```
-
-The demo writes:
-
-- `out/cohortshift/report.html` — the report to open
-- `out/cohortshift/result.json` — the machine-readable result
-- `out/cohortshift/summary.txt` — the same findings as plain text
-
-Expected result for age 65+ and severe, with no joint file: marginal gaps of -20 percentage points for age 65+ and for severe, and an intersection gap from -40 to +20 percentage points labeled "Bounded, not observed". Coverage is 4 of 8 requested subgroups. The hand arithmetic is in `inst/fixtures/oracle/proof-case.md`.
-
-`R CMD INSTALL .` installs the R package. The demo command does not need that install. `bin/cohortshift.R` loads the sources in the checkout.
-
-## Walk through the sample
+### CLI walk-through on the fictional proof fixture
 
 1. Check the study table. This exits 0:
 
@@ -78,12 +135,24 @@ Rscript bin/cohortshift.R compare \
   inst/fixtures/invalid/overlapping_age.csv
 ```
 
-`Rscript bin/cohortshift.R help` lists the commands and exit codes.
-
 ## Fixture terms
 
-Counts are hand-specified integers created for this repository. They are not sampled, so there is no generator seed. Checksums, the synthetic-data statement, and the source label are in `inst/fixtures/manifest.json`. No external table is copied. Age buckets and severity definitions are the ones named in `inst/schema/marginal-v1.json`.
+The files under `inst/fixtures/` are fictional hand-specified integers used only as unit-test vectors with hand-derived oracles (checksums in `inst/fixtures/manifest.json`). The demo and the NHANES tables use real data only (`docs/data-sources.md`).
 
-## License and changes
+## Tech stack
 
-This project is released under the MIT license. See `LICENSE`. Version 0.1.0 notes are in `NEWS.md`. Contribution steps are in `CONTRIBUTING.md`. Vulnerability reports are described in `SECURITY.md`.
+R 4.3 (base engine, `stats`), `jsonlite`, `covr`, `lintr`; React 19, TypeScript, Vite 8, Playwright 1.63, vitest, axe-core. Licenses: `THIRD_PARTY_NOTICES.md`.
+
+## Roadmap
+
+- Count-level suppression rules and more age bands.
+- Design-based variance when the published tables carry it.
+- Browser-side engine through webR once its runtime can be tested in CI.
+
+## Contributing
+
+See `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`. Vulnerability reports: `SECURITY.md`.
+
+## License
+
+MIT, see `LICENSE`. NHANES data are U.S. government public-domain data. Changes: `CHANGELOG.md` (older notes in `NEWS.md`).

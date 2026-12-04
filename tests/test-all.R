@@ -346,4 +346,3 @@ if (length(failures)) {
   cat(paste(failures, collapse = "\n"), "\n", sep = "")
   quit(status = 1L)
 }
-quit(status = 0L)

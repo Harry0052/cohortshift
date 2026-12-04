@@ -51,3 +51,21 @@ A comparison is refused, with no gap table, when the measurement window or the v
 - A suppressed cell is not filled from the other cells, even when those cells leave only one integer that would fit.
 - Age support is the three declared buckets. Other published age cuts are rejected rather than mapped.
 - The HTML report is a static document. Tab order follows the skip link and the headings. It does not submit data anywhere.
+
+## Validation on real data (NHANES 2009-2012, added in 0.2.0)
+
+Command: `Rscript scripts/validate_real.R` (R 4.3.3). Ground truth is the exact age-by-severity joint count in each of the 24 NHANES joint tables (2 definitions x 6 populations x study and target). The bounds are computed from the margins alone, as the engine does when a joint is withheld.
+
+| Check | Observed |
+| --- | --- |
+| Joint cells inside their Fréchet bounds | 96 of 96 |
+| Mean width of a bound, as a share of N | 0.149 (median 0.150, max 0.193) |
+| Mean absolute error of an independence guess (margin product / N), as a share of N | 0.019 (max 0.048) |
+
+Reading: the bounds are always correct and carry about 15 percentage points of the population of width. Independence happens to be close on these tables, so the margins alone would have been a decent estimate here, but the engine does not assume it, and the hidden-gap fixture above shows a case where it fails.
+
+Inference (`marginal_inference`): Wilson interval, Cohen's h and an exact binomial test are checked against hand values in `tests/test-all.R` (Wilson 0 of 100 upper bound z²/(n+z²), h(1, 0.5) = π/2, exact test p = 1 at the null). The assumptions are in `R/stats.R` and `docs/data-sources.md`.
+
+Demo: end-to-end tests assert specific engine results for the default case (stage 2 hypertension, White adults against all adults: age 65+ gap +11.9 pp, severity gap +2.0 pp, coverage 4 of 8 without joints and 8 of 8 with joints). Lighthouse accessibility score 100 on the built page (Lighthouse run locally via `npx lighthouse`, accessibility category only), and axe reports no violations in light or dark theme.
+
+Coverage (`Rscript scripts/coverage.R`): see `coverage/coverage.txt` after running; the CLI is exercised through subprocesses, which covr does not count.

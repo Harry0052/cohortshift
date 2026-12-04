@@ -13,3 +13,5 @@ coverage/
 docs/assets/*.tmp
 release-artifacts/
 *.Rcheck/
+test-results/
+playwright-report/

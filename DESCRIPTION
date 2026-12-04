@@ -1,5 +1,5 @@
 Package: cohortshift
-Version: 0.1.0
+Version: 0.2.0
 Title: Aggregate Study-versus-Target Subgroup Evidence
 Description: Compare fictional aggregate age and severity counts for a study
     and a target population. Report marginal gaps and label each intersection
@@ -7,6 +7,7 @@ Description: Compare fictional aggregate age and severity counts for a study
 License: MIT + file LICENSE
 Depends: R (>= 4.3)
 Imports: stats
+Suggests: jsonlite, covr, lintr
 Encoding: UTF-8
 Author: CohortShift contributors
 Maintainer: CohortShift contributors <cohortshift@users.noreply.github.com>
