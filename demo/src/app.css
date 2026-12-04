@@ -1,6 +1,6 @@
 .skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: 8px 12px; z-index: 10; }
 .skip:focus { left: 8px; top: 8px; }
-.chart-box { max-width: 720px; }
+.chart-box { max-width: 900px; }
 .chart-box svg { width: 100%; height: auto; display: block; }
 .legend .swatch.dot { border-radius: 50%; }
 .legend .swatch.bar { height: 4px; width: 16px; vertical-align: middle; }

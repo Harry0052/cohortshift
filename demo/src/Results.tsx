@@ -6,9 +6,9 @@ const EVIDENCE: Record<string, { text: string; cls: string; icon: string }> = {
 };
 
 function RangeChart({ view }: { view: View }) {
-  const W = 640;
+  const W = 860;
   const rowH = 44;
-  const left = 190;
+  const left = 310;
   const right = 24;
   const H = 40 + view.cells.length * rowH;
   const all = view.cells.flatMap((c) => [c.low, c.high, 0]);
