@@ -58,9 +58,15 @@ Rscript bin/cohortshift.R compare study_marginals.csv target_marginals.csv --sce
 ```
 
 ```r
-source("R/stats.R")  # after sourcing the other files in R/, as bin/cohortshift.R does
-result <- compare_files("study_marginal.csv", "target_marginal.csv")
-marginal_inference(result)
+for (f in c("limits", "errors", "json", "bins", "schema", "margins", "bounds", "compare", "report", "cli", "stats")) {
+  source(file.path("R", paste0(f, ".R")))
+}
+nh <- "inst/extdata/nhanes"
+result <- compare_files(
+  file.path(nh, "hypertension2_white_study_marginal.csv"),
+  file.path(nh, "hypertension2_all_target_marginal.csv")
+)
+marginal_inference(result)  # gap, 95% interval, Cohen's h, exact test p-value
 ```
 
 Expected for stage 2 hypertension, White adults against all adults (no joints): age 65+ gap +11.9 pp, stage 2 hypertension gap +2.0 pp, coverage 4 of 8. With joints, coverage is 8 of 8.
