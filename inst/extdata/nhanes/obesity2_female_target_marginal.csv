@@ -1,0 +1,5 @@
+schema_version,population,variable,stratum,count,denominator,table_id,source_ref,missingness,measurement_window,definition_id
+1,target,age,under_65,95799546,117158818,nhanes-2009-12.obesity2.female.target.margins,nhanes:2009-2012:obesity2:female:target,observed,nhanes-2009-2012,age.exact.v1
+1,target,age,age_65_plus,21359272,117158818,nhanes-2009-12.obesity2.female.target.margins,nhanes:2009-2012:obesity2:female:target,observed,nhanes-2009-2012,age.exact.v1
+1,target,severity,not_severe,96668339,117158818,nhanes-2009-12.obesity2.female.target.margins,nhanes:2009-2012:obesity2:female:target,observed,nhanes-2009-2012,severity.binary.v2
+1,target,severity,severe,20490479,117158818,nhanes-2009-12.obesity2.female.target.margins,nhanes:2009-2012:obesity2:female:target,observed,nhanes-2009-2012,severity.binary.v2

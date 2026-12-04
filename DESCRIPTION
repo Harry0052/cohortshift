@@ -6,6 +6,7 @@ Description: Compare fictional aggregate age and severity counts for a study
     as an exact count, a Fréchet bound, or unavailable.
 License: MIT + file LICENSE
 Depends: R (>= 4.3)
+Imports: stats
 Encoding: UTF-8
 Author: CohortShift contributors
 Maintainer: CohortShift contributors <cohortshift@users.noreply.github.com>

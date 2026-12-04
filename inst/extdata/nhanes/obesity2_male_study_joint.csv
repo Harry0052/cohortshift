@@ -1,0 +1,5 @@
+schema_version,population,variable_a,stratum_a,variable_b,stratum_b,count,denominator,table_id,source_ref,missingness,measurement_window,definition_id_a,definition_id_b,margin_table_id
+1,study,age,age_65_plus,severity,severe,122,5788,nhanes-2009-12.obesity2.male.study.joint,nhanes:2009-2012:obesity2:male:study,observed,nhanes-2009-2012,age.exact.v1,severity.binary.v2,nhanes-2009-12.obesity2.male.study.margins
+1,study,age,age_65_plus,severity,not_severe,1144,5788,nhanes-2009-12.obesity2.male.study.joint,nhanes:2009-2012:obesity2:male:study,observed,nhanes-2009-2012,age.exact.v1,severity.binary.v2,nhanes-2009-12.obesity2.male.study.margins
+1,study,age,under_65,severity,severe,575,5788,nhanes-2009-12.obesity2.male.study.joint,nhanes:2009-2012:obesity2:male:study,observed,nhanes-2009-2012,age.exact.v1,severity.binary.v2,nhanes-2009-12.obesity2.male.study.margins
+1,study,age,under_65,severity,not_severe,3947,5788,nhanes-2009-12.obesity2.male.study.joint,nhanes:2009-2012:obesity2:male:study,observed,nhanes-2009-2012,age.exact.v1,severity.binary.v2,nhanes-2009-12.obesity2.male.study.margins

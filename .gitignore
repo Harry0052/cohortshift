@@ -5,3 +5,11 @@
 out/
 .lib/
 *.tar.gz
+data/raw/
+node_modules/
+demo/dist/
+demo/public/data/
+coverage/
+docs/assets/*.tmp
+release-artifacts/
+*.Rcheck/

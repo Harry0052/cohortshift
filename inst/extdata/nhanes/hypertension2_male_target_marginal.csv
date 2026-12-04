@@ -1,0 +1,5 @@
+schema_version,population,variable,stratum,count,denominator,table_id,source_ref,missingness,measurement_window,definition_id
+1,target,age,under_65,90287685,107083101,nhanes-2009-12.hypertension2.male.target.margins,nhanes:2009-2012:hypertension2:male:target,observed,nhanes-2009-2012,age.exact.v1
+1,target,age,age_65_plus,16795416,107083101,nhanes-2009-12.hypertension2.male.target.margins,nhanes:2009-2012:hypertension2:male:target,observed,nhanes-2009-2012,age.exact.v1
+1,target,severity,not_severe,90333645,107083101,nhanes-2009-12.hypertension2.male.target.margins,nhanes:2009-2012:hypertension2:male:target,observed,nhanes-2009-2012,severity.binary.v1
+1,target,severity,severe,16749456,107083101,nhanes-2009-12.hypertension2.male.target.margins,nhanes:2009-2012:hypertension2:male:target,observed,nhanes-2009-2012,severity.binary.v1

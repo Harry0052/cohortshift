@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "source": {
+    "name": "NHANES 2009-2010 and 2011-2012 (NCHS/CDC), R object NHANESraw from the NHANES R package",
+    "url": "https://raw.githubusercontent.com/ProjectMOSAIC/NHANES/master/data/NHANESraw.rda",
+    "raw_sha256": "f93a21ad0e492f5bc492ac5b96ac81cdb9171b190ac149981f6ce8f9ebdea2e4",
+    "raw_license": "NHANES data are U.S. government public-domain survey data; the R package that redistributes them is GPL (>= 2)",
+    "study_counts": "unweighted examined participants aged 18 or older with a complete measurement",
+    "target_counts": "survey-weighted persons (WTMEC2YR / 2 for two pooled cycles), rounded per cell"
+  },
+  "measures": {
+    "hypertension2": {
+      "label": "Stage 2 hypertension",
+      "definition_id": "severity.binary.v1",
+      "rule": "mean systolic >= 140 or mean diastolic >= 90 mmHg (2017 ACC/AHA stage 2 threshold), measured, not a diagnosis"
+    },
+    "obesity2": {
+      "label": "Class II or III obesity",
+      "definition_id": "severity.binary.v2",
+      "rule": "measured BMI >= 35 kg/m2 (WHO class II threshold)"
+    }
+  },
+  "populations": {
+    "all": {
+      "label": "All adults"
+    },
+    "female": {
+      "label": "Women"
+    },
+    "male": {
+      "label": "Men"
+    },
+    "black": {
+      "label": "Black adults"
+    },
+    "hispanic": {
+      "label": "Hispanic adults"
+    },
+    "white": {
+      "label": "White adults"
+    }
+  },
+  "files": [
+    {
+      "path": "inst/extdata/nhanes/hypertension2_all_study_joint.csv",
+      "bytes": 1154,
+      "sha256": "2e2a6df5cb830a1d07d754cf3c1dc020873c8b0a811658e2bc0c2110cce6e66a"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_all_study_marginal.csv",
+      "bytes": 787,
+      "sha256": "21462b40d82e6e65a533e4ec9adedabc8f930e11d1b380569dccaf3174e2207f"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_all_target_joint.csv",
+      "bytes": 1204,
+      "sha256": "1c202da74084228c17d5266cf73c07e62749d03e32a21e2d685642828a05136a"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_all_target_marginal.csv",
+      "bytes": 833,
+      "sha256": "ae2064f3c3737a5120de077831e8ff31807fe0aedc4ae1fb2efaba0dce69b8c6"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_black_study_joint.csv",
+      "bytes": 1172,
+      "sha256": "1e96e2d0709b6fbeebdd3731ee372b94a08870fc50e798f0edb079bd63800a55"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_black_study_marginal.csv",
+      "bytes": 797,
+      "sha256": "714e73bf924d00db0e39cad0f5d80e8d0999d3607d304803ce651ea6239bcfa4"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_black_target_joint.csv",
+      "bytes": 1220,
+      "sha256": "88e99cbb998560230e73057cf5c545605ebe4e3c8455ad0b61dc1e58c654d3d0"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_black_target_marginal.csv",
+      "bytes": 841,
+      "sha256": "f21d44b0a211a69883295ae13a97b9810dae4e8d216f1534f4939a4877ee5f5f"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_female_study_joint.csv",
+      "bytes": 1184,
+      "sha256": "642cbc63267e2d4a4c3ac27f55d599eeb23e0b42fb5de656084dc39368232644"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_female_study_marginal.csv",
+      "bytes": 806,
+      "sha256": "83bf01060f57833d3c5413dd13be4d6b11b94b63a08ce935eec2897f3c3ab7c1"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_female_target_joint.csv",
+      "bytes": 1237,
+      "sha256": "1a535fa84fadba0349058819413854cde6aaa015623713e0b5abaf040c6d08b2"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_female_target_marginal.csv",
+      "bytes": 855,
+      "sha256": "39e8e39adcafb60fbf44ca8338983c352ebf5c85dd3e87c1f91115f3a5ce7b4f"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_hispanic_study_joint.csv",
+      "bytes": 1208,
+      "sha256": "f4410d353beb784153d745d2e3d2db12cded21d8b35c99802950329e400b134e"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_hispanic_study_marginal.csv",
+      "bytes": 821,
+      "sha256": "e5bb47957cf01abaf9c8e067af0322fe9bfc85a9665de0b7e50ee901184008e5"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_hispanic_target_joint.csv",
+      "bytes": 1256,
+      "sha256": "1f17acc0db5d21475504e0830f656dd26220eaa0e8e203a05e6cdb3c0c04e205"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_hispanic_target_marginal.csv",
+      "bytes": 865,
+      "sha256": "8c775b054e6cb7e3346bb33f1ff168e6040b740875f2d0089152ad3cce3295fc"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_male_study_joint.csv",
+      "bytes": 1160,
+      "sha256": "790984364acfe6d0febf09888686ffc771ad10dba472ca534b6b4f6ebf4c1cd6"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_male_study_marginal.csv",
+      "bytes": 791,
+      "sha256": "964fc24c9b6d1a54f57623c8ec5553466cb3e44740aaf614717d02feec7163b6"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_male_target_joint.csv",
+      "bytes": 1214,
+      "sha256": "5ef00d1a272c02d9106cb39261a933d8287486501699ac624dc8fb98245c8560"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_male_target_marginal.csv",
+      "bytes": 839,
+      "sha256": "ef5de54147dd62811cc5cdc98af48cc4646879bb0e9caba2d31cc0dbf7185ad2"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_white_study_joint.csv",
+      "bytes": 1172,
+      "sha256": "85ad8751524e83f05116e528aa42e19b625b899121db27ccc0d5b11aae346ddb"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_white_study_marginal.csv",
+      "bytes": 798,
+      "sha256": "888843ea9f738dfbd08c4a0446e6009fe4515d9fe867c8931f9e8af32c4e06ad"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_white_target_joint.csv",
+      "bytes": 1227,
+      "sha256": "d7a01c874df01385d13bf6cc6ef0e17ed4b71a66a0724b06062c70676979801b"
+    },
+    {
+      "path": "inst/extdata/nhanes/hypertension2_white_target_marginal.csv",
+      "bytes": 849,
+      "sha256": "a0cb912c22e8050756d9ebf82d66aba0004ffa373828ef34daf2e4b05c736cb3"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_all_study_joint.csv",
+      "bytes": 1094,
+      "sha256": "996410d31c79b412ced26407e9cba5e5624c11891e1c050942c15c631f4cb86a"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_all_study_marginal.csv",
+      "bytes": 747,
+      "sha256": "b871d72fa94ee62dfee127ee12af3cdfddd742fc2444762d93ba0c18b0c3983d"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_all_target_joint.csv",
+      "bytes": 1143,
+      "sha256": "7650b80789d7d48af1bb7f9e69cfb02d3286cab854cd9017af4d7d21683576ab"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_all_target_marginal.csv",
+      "bytes": 793,
+      "sha256": "d8caa0be8461ed35140a2c633ffbfbaad7061089af1fdd85d6ce8e7d509cfd73"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_black_study_joint.csv",
+      "bytes": 1111,
+      "sha256": "05d1da990a2ccffaf63be179299a150015eb0a64b1c3b59772d30876b47a3ffe"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_black_study_marginal.csv",
+      "bytes": 757,
+      "sha256": "13b7d7f15112d8ac755181c2e9978ebc359c8bf73e9494c5ad5abda33e078937"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_black_target_joint.csv",
+      "bytes": 1159,
+      "sha256": "7f75f248da0e3c176d14709cd8a16a1c8c268bbbde2254ec48d3704ad90dd6a1"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_black_target_marginal.csv",
+      "bytes": 801,
+      "sha256": "c9eafc4d02ca140464b638511c2cb0cecca54f32c446b279d363501c3fcb36f6"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_female_study_joint.csv",
+      "bytes": 1125,
+      "sha256": "f378dfe8b246ebc8c4b3ef8a49f92a12adfdb907aaa785e92b8c34bcbebc75cd"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_female_study_marginal.csv",
+      "bytes": 767,
+      "sha256": "505604f2e2bb06404297b39b457107df35943aac79d907c5b7462ee6bf379033"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_female_target_joint.csv",
+      "bytes": 1178,
+      "sha256": "08582238bd8cc9d425a2e57b54006733f70a79b22c16e244d9a30028bba8ad1d"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_female_target_marginal.csv",
+      "bytes": 815,
+      "sha256": "a60c1e4a4fd4df3746b4695a36ba5527b6d9bf0bd266565a4eca071222767eb4"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_hispanic_study_joint.csv",
+      "bytes": 1147,
+      "sha256": "c0fefbddd10079df177fce650ee5c90780e5d9064f947c88e14e74836ff45af9"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_hispanic_study_marginal.csv",
+      "bytes": 781,
+      "sha256": "eeb09db11651f91886af62b41a8e62c242cccbfdf043d8f63ce0aa32e635ed8e"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_hispanic_target_joint.csv",
+      "bytes": 1195,
+      "sha256": "f8210303be54edc0be683f8c946458e5253b8e02719dcd040586805bab996f0b"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_hispanic_target_marginal.csv",
+      "bytes": 825,
+      "sha256": "a311c2292383bdaa3cb4735829454cddc7a582c71e74a2ab4b7c2af819086908"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_male_study_joint.csv",
+      "bytes": 1101,
+      "sha256": "187c1649b78734a691c54dd99abb08b0b1a0da00fe588abfa0d83e9e571dde49"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_male_study_marginal.csv",
+      "bytes": 750,
+      "sha256": "43f67819c735a91370faef7ba93d457fda8e9cc702759071cdbd83477a4b5238"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_male_target_joint.csv",
+      "bytes": 1154,
+      "sha256": "8a6d02d86b741677477d1bb26e82591de03032326eea6b17bb8850ede89e1489"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_male_target_marginal.csv",
+      "bytes": 799,
+      "sha256": "76019668bc0c4bf5dff5be39485e727350cd41b88046ea05e4e438be5a441792"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_white_study_joint.csv",
+      "bytes": 1113,
+      "sha256": "30fe733615e459fc5efbc38a910213659b265558e292eec85f30a5c6fe4f44c6"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_white_study_marginal.csv",
+      "bytes": 758,
+      "sha256": "d2d8b4e9203424e4c3f6ac0955cf2721b18f8f309b1dcb70ef7a65363814f409"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_white_target_joint.csv",
+      "bytes": 1167,
+      "sha256": "f0cd97c0a0215b720cba2b8f9da5e186dfc34ca5edd600ef7adb7efccf2162a4"
+    },
+    {
+      "path": "inst/extdata/nhanes/obesity2_white_target_marginal.csv",
+      "bytes": 809,
+      "sha256": "70601645d593cffb5174012c33257795d3d37ea94a3f9fe2deeef8a2d05ac00e"
+    }
+  ]
+}

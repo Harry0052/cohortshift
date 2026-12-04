@@ -6,7 +6,7 @@ if (length(file_arg) != 1L) {
 root <- normalizePath(file.path(dirname(sub("^--file=", "", file_arg[[1L]])), ".."))
 sources <- c(
   "limits.R", "errors.R", "json.R", "bins.R", "schema.R",
-  "margins.R", "bounds.R", "compare.R", "report.R", "cli.R"
+  "margins.R", "bounds.R", "compare.R", "report.R", "cli.R", "stats.R"
 )
 for (name in sources) {
   source(file.path(root, "R", name), local = FALSE)
@@ -304,6 +304,36 @@ hidden_cell <- find_cell(hidden, "age_65_plus", "severe")
 check(identical(hidden_cell$evidence, "identified") && near(hidden_cell$difference_pp, -50), "matched margins can hide a -50 point joint gap")
 check(identical(hidden_cell$study_count_status, "observed_zero"), "the hidden-gap study cell is an observed zero")
 check(grepl("not a treatment effect", render_summary(hidden), fixed = TRUE), "the report says the gap is not a treatment effect")
+
+# Inference on the marginal gaps (hand-derived values).
+inf <- marginal_inference(withheld)
+inf_age <- inf[inf$variable == "age" & inf$stratum == "age_65_plus", ]
+check(near(inf_age$gap_pp, -20), "inference keeps the -20 point gap")
+check(isTRUE(all.equal(cohens_h(0.5, 0.5), 0)) && isTRUE(all.equal(cohens_h(1, 0.5), pi / 2)), "Cohen's h matches asin hand values")
+wilson_zero <- .wilson_interval(0, 100, 0.95)
+check(wilson_zero[["low"]] == 0 && isTRUE(all.equal(wilson_zero[["high"]], stats::qnorm(0.975)^2 / (100 + stats::qnorm(0.975)^2))), "Wilson interval for 0 of 100 matches z^2/(n+z^2)")
+check(inf_age$gap_pp_low < inf_age$gap_pp && inf_age$gap_pp < inf_age$gap_pp_high, "the interval brackets the gap")
+check(isTRUE(all.equal(stats::binom.test(50, 100, p = 0.5)$p.value, 1)), "exact test at the null share has p = 1")
+check(inherits(tryCatch(marginal_inference(list(ok = FALSE)), error = function(e) e), "error"), "inference refuses a failed comparison")
+
+# Real NHANES aggregates (inst/extdata/nhanes): every file validates and the margins bound the exact joint.
+nh <- file.path(root, "inst", "extdata", "nhanes")
+nh_files <- list.files(nh, pattern = "_marginal\\.csv$")
+check(length(nh_files) == 24L, "24 NHANES marginal tables are committed")
+nh_ok <- vapply(nh_files, function(f) isTRUE(validate_marginal_file(file.path(nh, f))$ok), logical(1))
+check(all(nh_ok), "every NHANES marginal table passes schema validation")
+nh_margin <- compare_files(
+  file.path(nh, "hypertension2_black_study_marginal.csv"), file.path(nh, "hypertension2_all_target_marginal.csv")
+)
+nh_exact <- compare_files(
+  file.path(nh, "hypertension2_black_study_marginal.csv"), file.path(nh, "hypertension2_all_target_marginal.csv"),
+  file.path(nh, "hypertension2_black_study_joint.csv"), file.path(nh, "hypertension2_all_target_joint.csv")
+)
+nh_b <- find_cell(nh_margin, "age_65_plus", "severe")
+nh_e <- find_cell(nh_exact, "age_65_plus", "severe")
+check(identical(nh_b$evidence, "bounded") && identical(nh_e$evidence, "identified"), "NHANES cell is bounded without a joint and identified with one")
+check(nh_e$study_count >= nh_b$study_count_low && nh_e$study_count <= nh_b$study_count_high, "the exact NHANES study count lies inside its Frechet bounds")
+check(nh_e$target_count >= nh_b$target_count_low && nh_e$target_count <= nh_b$target_count_high, "the exact NHANES target count lies inside its Frechet bounds")
 
 timing <- system.time(compare_files(
   fixture("proof", "study_marginals.csv"),

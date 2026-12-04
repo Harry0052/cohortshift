@@ -10,7 +10,7 @@ script <- sub("^--file=", "", file_arg[[1L]])
 root <- normalizePath(file.path(dirname(script), ".."), mustWork = TRUE)
 sources <- c(
   "limits.R", "errors.R", "json.R", "bins.R", "schema.R",
-  "margins.R", "bounds.R", "compare.R", "report.R", "cli.R"
+  "margins.R", "bounds.R", "compare.R", "report.R", "cli.R", "stats.R"
 )
 for (name in sources) {
   source(file.path(root, "R", name), local = FALSE)
